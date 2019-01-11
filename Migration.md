@@ -2,7 +2,7 @@ This documentation is based on [Olivier Dalang's SPC GeoNode migration](https://
 
 ### How to migrate from an existing standard Geonode install
 
-This section lists the steps done to migrate from an apt-get install of Geonode 2.4.1 (with Geoserver 2.7.4) to a fresh SPCGeonode 0.1 install. It is meant as a guide only as some steps may need some tweaking depending on your installation. Do not follow these steps if you don't understand what you're doing.
+This section lists the steps done to migrate from an apt-get install of Geonode 2.4.1 (with Geoserver 2.7.4) to a fresh Masdap (GeoNode project) install. It is meant as a guide only as some steps may need some tweaking depending on your installation. Do not follow these steps if you don't understand what you're doing.
 
 #### Prerequisites
 
