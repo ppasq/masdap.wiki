@@ -59,7 +59,7 @@ docker exec -i db4masdap createdb -U postgres geonode_data
 cat pg_dumpall.custom | docker exec -i db4masdap psql -U postgres
 
 # Restore the django uploaded files
-docker cp uploaded/. spcgeonode_django_1:/spcgeonode-media/
+docker cp uploaded/. django4masdap:/mnt/volumes/statics/uploaded
 
 # Restore the workspaces and styles of the geoserver data directory
 docker cp geodatadir/styles/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/styles
