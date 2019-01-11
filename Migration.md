@@ -48,10 +48,7 @@ docker-compose -f docker-compose.yml run --rm geoserver exit 0
 cd /path/to/drive/
 
 # Restore the dump (this can take a while if you have data in postgres)
-cat pg_dumpall.custom | docker exec -i spcgeonode_postgres_1 psql -U postgres
-# Rename the database to postgres
-docker exec -i spcgeonode_postgres_1 dropdb -U postgres postgres
-docker exec -i spcgeonode_postgres_1 psql -d template1 -U postgres -c "ALTER DATABASE geonode RENAME TO postgres;"
+cat pg_dumpall.custom | docker exec -i db4masdap psql -U postgres
 
 # Restore the django uploaded files
 docker cp uploaded/. spcgeonode_django_1:/spcgeonode-media/
