@@ -41,7 +41,7 @@ docker-compose -f docker-compose.yml pull --no-parallel
 docker-compose -f docker-compose.yml up --no-start
 
 # Start the database
-docker-compose -f docker-compose.yml up -d postgres
+docker-compose -f docker-compose.yml up -d db
 
 # Initialize geoserver (to create the geodatadir - this will fail because Django/Postgres arent started yet - but this is expected)
 docker-compose -f docker-compose.yml run --rm geoserver exit 0
