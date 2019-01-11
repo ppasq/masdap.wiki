@@ -62,9 +62,10 @@ cat pg_dumpall.custom | docker exec -i db4masdap psql -U postgres
 docker cp uploaded/. django4masdap:/mnt/volumes/statics/uploaded
 
 # Restore the workspaces and styles of the geoserver data directory
-docker cp geodatadir/styles/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/styles
-docker cp geodatadir/workspaces/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/workspaces
-docker cp geodatadir/data/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/data
+docker cp geoserver-data/styles/. django4masdap:/geoserver_data/data/styles
+docker cp geoserver-data/workspaces/. django4masdap:/geoserver_data/data/workspaces
+docker cp geoserver-data/data/default/. django4masdap:/geoserver_data/data/default
+docker cp geoserver-data/data/geonode/. django4masdap:/geoserver_data/data/geonode2
 
 # Back to SPCgeonode
 cd /path/to/masdap
