@@ -59,7 +59,7 @@ docker cp geodatadir/workspaces/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/
 docker cp geodatadir/data/. spcgeonode_geoserver_1:/spcgeonode-geodatadir/data
 
 # Back to SPCgeonode
-cd /path/to/SPCgeonode
+cd /path/to/masdap
 
 # Fix some inconsistency that prevents migrations (public.layers_layer shouldn’t have service_id column)
 docker exec -i db4masdap psql -d geonode -U postgres -c "ALTER TABLE layers_layer DROP COLUMN service_id;"
