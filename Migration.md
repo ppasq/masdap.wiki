@@ -1,0 +1,1 @@
+docker exec -i db4masdap psql -d geonode -U postgres -c "ALTER TABLE layers_layer DROP COLUMN service_id;"
