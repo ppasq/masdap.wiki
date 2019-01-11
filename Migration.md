@@ -47,6 +47,12 @@ docker-compose -f docker-compose.yml run --rm geoserver exit 0
 # Go to the external drive
 cd /path/to/drive/
 
+# Empty the dbs
+docker exec -i db4masdap dropdb -U postgres geonode
+docker exec -i db4masdap dropdb -U postgres geonode_data
+docker exec -i db4masdap createdb -U postgres geonode
+docker exec -i db4masdap createdb -U postgres geonode_data
+
 # Restore the dump (this can take a while if you have data in postgres)
 cat pg_dumpall.custom | docker exec -i db4masdap psql -U postgres
 
