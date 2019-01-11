@@ -1,8 +1,5 @@
 ## Warning! Work in progress. This doc is not ready yet.
 
-***
-
-
 This documentation is based on [Olivier Dalang's SPC GeoNode migration](https://github.com/olivierdalang/SPCgeonode#how-to-migrate-from-an-existing-standard-geonode-install).
 
 ### How to migrate from an existing standard Geonode install
