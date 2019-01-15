@@ -60,6 +60,10 @@ docker exec -i db4masdap createdb -U postgres geonode_data
 # Restore the dump (this can take a while if you have data in postgres)
 cat pg_dumpall.custom | docker exec -i db4masdap psql -U postgres
 
+# In case you want to restore only one db at the time, here is an example
+psql geonode_data < geonode_data.dump
+docker exec -i db4masdap psql -U postgres geonode_data < geonode_data.dump
+
 # Restore the django uploaded files
 docker cp uploaded/. django4masdap:/mnt/volumes/statics/uploaded
 
@@ -85,7 +89,7 @@ docker-compose -f docker-compose.yml run --rm --entrypoint "" django /bin/sh -c 
 nano fix.sql
 
 # Apply the SQL diff (review the sql file first as this may delete some important tables)
-cat fix.sql | docker exec -i spcgeonode_postgres_1 psql -U postgres
+cat fix.sql | docker exec -i db4masdap psql -U postgres
 
 # This time start the stack
 docker-compose -f docker-compose.yml up -d
