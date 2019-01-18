@@ -70,8 +70,8 @@ docker cp uploaded/. django4masdap:/mnt/volumes/statics/uploaded
 # Restore the workspaces and styles of the geoserver data directory
 docker cp geoserver-data/styles/. django4masdap:/geoserver_data/data/styles
 docker cp geoserver-data/workspaces/. django4masdap:/geoserver_data/data/workspaces
-docker cp geoserver-data/data/default/. django4masdap:/geoserver_data/data/default
-docker cp geoserver-data/data/geonode/. django4masdap:/geoserver_data/data/geonode2
+docker cp geoserver-data/data/default/. django4masdap:/geoserver_data/data/data/default
+docker cp geoserver-data/data/geonode/. django4masdap:/geoserver_data/data/data/geonode
 
 # Back to SPCgeonode
 cd /path/to/masdap
