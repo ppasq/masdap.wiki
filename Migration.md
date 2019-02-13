@@ -39,14 +39,14 @@ Then run these commands :
 
 ```
 # Prepare the stack (without running)
-docker-compose -f docker-compose.yml pull --no-parallel
-docker-compose -f docker-compose.yml up --no-start
+docker-compose pull --no-parallel
+docker-compose up --no-start
 
 # Start the database
-docker-compose -f docker-compose.yml up -d db
+docker-compose up -d db
 
 # Initialize geoserver (to create the geodatadir - this will fail because Django/Postgres arent started yet - but this is expected)
-docker-compose -f docker-compose.yml run --rm geoserver exit 0
+docker-compose run --rm geoserver exit 0
 
 # Go to the external drive
 cd /path/to/drive/
@@ -80,7 +80,7 @@ cd /path/to/masdap
 docker exec -i db4masdap psql -d geonode -U postgres -c "ALTER TABLE layers_layer DROP COLUMN service_id;"
 
 # Migrate with fake initial
-docker-compose -f docker-compose.yml run --rm --entrypoint "" django python manage.py migrate --fake-initial
+docker-compose run --rm --entrypoint "" django python manage.py migrate --fake-initial
 
 # Create the SQL diff to fix the schema # TODO : upstream some changes to django-extensions for this to work directly
 docker-compose -f docker-compose.yml run --rm --entrypoint "" django /bin/sh -c "DJANGO_COLORS="nocolor" python manage.py sqldiff -ae" >> fix.sql
@@ -92,5 +92,5 @@ nano fix.sql
 cat fix.sql | docker exec -i db4masdap psql -U postgres
 
 # This time start the stack
-docker-compose -f docker-compose.yml up -d
+docker-compose up -d
 ```
